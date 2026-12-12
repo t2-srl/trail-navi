@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="日本のトレイルランニング大会の完走記・DNF記・ペーサー記・レース動画を、ショート・ミドル・ロング・マイルの距離カテゴリーと大会ごとにまとめたページ。Race reports and videos for Japanese trail races, by distance category.">
+<link rel="canonical" href="https://t2-srl.github.io/trail-navi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="トレラン体験記ナビ">
+<meta property="og:title" content="トレラン体験記ナビ｜完走記・DNF記・レース動画を大会と距離から探す">
+<meta property="og:description" content="日本のトレイルランニング大会の完走記・DNF記・ペーサー記・レース動画・音声を、ショート・ミドル・ロング・マイルの距離カテゴリーと大会ごとにまとめたリンク集。">
+<meta property="og:url" content="https://t2-srl.github.io/trail-navi/">
+<meta property="og:image" content="https://t2-srl.github.io/trail-navi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='1' height='2' fill='%231d3f8f'/%3E%3Crect x='1' width='1' height='2' fill='%23fff'/%3E%3Crect x='2' width='1' height='2' fill='%23d1253a'/%3E%3C/svg%3E">
 <style>img{max-width:100%}[hidden]{display:none!important}body{margin:0}</style>
 <title>トレラン体験記ナビ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,6 +128,7 @@ h1 .tape{display:inline-block;background:var(--tape);color:#fff;padding:0 .3em;t
 .badge{font-size:12px;font-weight:700;border-radius:4px;padding:1px 8px;background:var(--tape-soft);color:var(--tape)}
 .soon{border:1px dashed var(--line);border-radius:12px;padding:24px;color:var(--muted);text-align:center}
 .parts{margin:6px 0 2px;padding-left:1.4em;font-size:.88em;line-height:1.7}.parts a{font-weight:500}
+footer .about summary{cursor:pointer;color:var(--moss);font-weight:600}footer .about p{margin:6px 0;line-height:1.7}footer .about a{color:var(--moss)}
 footer{margin-top:32px;font-size:12.5px;color:var(--muted);display:grid;gap:4px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -776,7 +789,7 @@ const STR = {
     q:"キーワードで絞り込み（例：DNF、装備、2025）", year:"年", dist:"種目", kind:"種類", lang:"言語", tag:"内容", all:"すべて",
     blog:"ブログ", video:"動画", audio:"音声", yearUnknown:"年不明", distUnknown:"種目不明", yr:y=>y+"年", count:n=>n+"件",
     empty:"条件に合う記事がありません。絞り込みを外してみてください。", tip:"",
-    footer:"<div>リンク先の記事・動画の権利は、それぞれの作者にあります。このページは紹介とリンクだけを載せています。</div><div>作成：t2.srl／ 最終更新 2026-12-11</div>"},
+    footer:"<div>リンク先の記事・動画・音声の権利は、それぞれの作者にあります。このページは紹介とリンクだけを載せています。</div><details class='about'><summary>このサイトについて</summary><p>日本のトレイルランニング大会の完走記・DNF記・ペーサー記・レース動画・音声を、大会と距離カテゴリーごとに探せるようにしたリンク集です。トレイルランナーのt2.srlが個人で作っています。記事や動画の本文・画像は転載せず、タイトルとリンク先だけを載せています。</p><p>「自分の記事を載せないでほしい」「内容が間違っている」「この体験記も載せてほしい」といったご連絡は、<a href='https://github.com/t2-srl/trail-navi/issues/new' target='_blank' rel='noopener'>こちら（GitHub）</a>からお願いします。掲載停止のご依頼は、確認しだい対応します。</p></details><div>作成：t2.srl／ 最終更新 2026-12-12</div>"},
   en:{eyebrow:"TRAIL RACE LOGBOOK", h1:'Read the <span class="tape">race stories</span> before you enter',
     lead:"Finish reports, DNF stories, pacer diaries and videos from runners who went before you — collected race by race. Use it when you're deciding whether to enter a Japanese trail race, or want a feel for the course.",
     notice:"Links collected from note, YouTube, blogs, podcasts and stand.fm (as of December 2026). Titles are shown as their authors wrote them, and we haven't reviewed every article, video or episode. Each report is filed under the distance category of its race; reports without a stated distance appear in every category of that race. Multi-part series by the same author are grouped into one entry. Some newly added races are shown in Japanese only. Race figures change year to year — always confirm on the official site.",
@@ -784,7 +797,7 @@ const STR = {
     blog:"Blog", video:"Video", audio:"Audio", yearUnknown:"Year unknown", distUnknown:"Unspecified", yr:y=>String(y), count:n=>n+(n===1?" link":" links"),
     empty:"Nothing matches these filters. Try clearing one.",
     tip:"Most stories are in Japanese. Your browser's translate feature works on most blog posts, and YouTube can auto-translate captions.",
-    footer:"<div>All articles and videos belong to their creators. This page only introduces and links to them.</div><div>Curated by t2.srl · Updated 2026-12-11</div>"}
+    footer:"<div>All articles, videos and audio belong to their creators. This page only introduces and links to them.</div><details class='about'><summary>About this site</summary><p>A personal link collection of race reports, DNF stories, pacer notes, videos and audio for Japanese trail races, organized by race and distance category. Made by t2.srl, a trail runner. No text or images are copied — only titles and links.</p><p>To have your work removed, report an error or suggest a report, please <a href='https://github.com/t2-srl/trail-navi/issues/new' target='_blank' rel='noopener'>contact us here (GitHub)</a>. Removal requests are handled promptly.</p></details><div>Curated by t2.srl · Updated 2026-12-12</div>"}
 };
 
 let state = {race:"shinetsu", kind:"all", tag:null, year:null, dist:null, lang:null, q:""};
