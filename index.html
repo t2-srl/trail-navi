@@ -24,22 +24,20 @@
 <style>
 /* Layout: a trail logbook — race tabs, a spec strip like a course profile, then a filterable list of links. Colors: tricolore (navy blue, white, red) on a beige ground. */
 :root{
-  --bg:#f6f1e6; --surface:#ffffff; --ink:#14213d; --muted:#596178; --line:#e2d9c6;
+  --bg:#ffffff; --surface:#ffffff; --ink:#1f2328; --muted:#6b7078; --line:#e4e4e4; --panel:#f5f5f5;
   --moss:#1d3f8f; --tape:#d1253a; --tape-soft:#fbe4e6; --video:#2f62d0; --video-soft:#e5ecfb;
   --f-display:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
   --f-body:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#101522; --surface:#182033; --ink:#eef0f6; --muted:#a5acbe; --line:#2b3550;
+  --bg:#101522; --surface:#182033; --ink:#eef0f6; --muted:#a5acbe; --line:#2b3550; --panel:#141b2b;
   --moss:#93b2ff; --tape:#ff6b7b; --tape-soft:#3d2028; --video:#a3bcff; --video-soft:#1f2b48; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#101522; --surface:#182033; --ink:#eef0f6; --muted:#a5acbe; --line:#2b3550;
+  --bg:#101522; --surface:#182033; --ink:#eef0f6; --muted:#a5acbe; --line:#2b3550; --panel:#141b2b;
   --moss:#93b2ff; --tape:#ff6b7b; --tape-soft:#3d2028; --video:#a3bcff; --video-soft:#1f2b48; color-scheme:dark}
 
 *{box-sizing:border-box}
-/* トリコロールの帯 */
-body::before{content:"";display:block;height:6px;margin-inline:-16px;background:linear-gradient(90deg,var(--moss) 0 33.4%,var(--surface) 33.4% 66.6%,var(--tape) 66.6%);border-bottom:1px solid var(--line)}
 
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7;padding-inline:16px;padding-block:0 48px}
 .wrap{max-width:920px;margin:0 auto}
@@ -129,6 +127,24 @@ h1 .tape{display:inline-block;background:var(--tape);color:#fff;padding:0 .3em;t
 .soon{border:1px dashed var(--line);border-radius:12px;padding:24px;color:var(--muted);text-align:center}
 .parts{margin:6px 0 2px;padding-left:1.4em;font-size:.88em;line-height:1.7}.parts a{font-weight:500}
 footer .about summary{cursor:pointer;color:var(--moss);font-weight:600}footer .about p{margin:6px 0;line-height:1.7}footer .about a{color:var(--moss)}
+/* note風レイアウト */
+.topbar{position:sticky;top:0;z-index:20;margin-inline:-16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:900;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.logo i{display:inline-flex;width:21px;height:14px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.logo i b{flex:1}.logo i b:nth-child(1){background:var(--moss)}.logo i b:nth-child(2){background:#fff}.logo i b:nth-child(3){background:var(--tape)}
+header.hero{padding-block:24px 28px;gap:10px}
+header.hero h1{font-size:clamp(28px,5vw,42px)}
+header.hero .lead{font-size:15.5px;line-height:1.9}
+.notice{border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0 0;margin-bottom:28px;font-size:12.5px;line-height:1.8}
+.finder{background:var(--panel);border-radius:16px;padding:22px 20px 14px;margin-bottom:28px}
+.finder-h{font-family:var(--f-display);font-weight:900;font-size:19px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.finder-h::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--tape)}
+html[lang="en"] .finder-h .ja, html:not([lang="en"]) .finder-h .en{display:none}
+.finder .tabs{margin-bottom:6px}
+.race{border-radius:16px}
+.heroart{display:block;width:100%;height:auto;aspect-ratio:1200/380;max-height:300px;border-radius:16px;margin-bottom:18px}
+@media (max-width:600px){.heroart{aspect-ratio:1200/520}}
 footer{margin-top:32px;font-size:12.5px;color:var(--muted);display:grid;gap:4px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -136,25 +152,55 @@ footer{margin-top:32px;font-size:12.5px;color:var(--muted);display:grid;gap:4px}
 <body>
 
 
+<div class="topbar"><div class="topbar-in">
+  <a class="logo" href="./"><i aria-hidden="true"><b></b><b></b><b></b></i>トレラン体験記ナビ</a>
+  <div class="langsw" role="group" aria-label="Language">
+    <button class="lsw" id="lang-ja" data-lang="ja">日本語</button>
+    <button class="lsw" id="lang-en" data-lang="en">English</button>
+  </div>
+</div></div>
 <div class="wrap">
-  <header>
-    <div class="toprow">
-      <div class="eyebrow" id="eyebrow"></div>
-      <div class="langsw" role="group" aria-label="Language">
-        <button class="lsw" id="lang-ja" data-lang="ja">日本語</button>
-        <button class="lsw" id="lang-en" data-lang="en">English</button>
-      </div>
-    </div>
+  <header class="hero">
+    <svg class="heroart" viewBox="0 0 1200 380" role="img" aria-label="山の尾根を走るトレイルランナーのイラスト" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6edfb"/><stop offset="1" stop-color="#fbf1ea"/></linearGradient>
+<linearGradient id="hnear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24489a"/><stop offset="1" stop-color="#14306f"/></linearGradient>
+</defs>
+<rect width="1200" height="380" fill="url(#hsky)"/>
+<circle cx="905" cy="112" r="52" fill="#f4b9ad"/><circle cx="905" cy="112" r="36" fill="#ee8e80"/>
+<path d="M0 250 L120 170 L210 215 L330 120 L450 205 L560 150 L690 225 L820 140 L950 210 L1060 160 L1200 220 V380 H0Z" fill="#c8d4ee"/>
+<path d="M330 120 L360 140 L345 142 L330 132 L312 145 L300 142Z M820 140 L848 158 L832 160 L820 152 L806 162 L794 158Z" fill="#fff" opacity=".85"/>
+<path d="M0 290 L150 225 L260 265 L400 200 L520 262 L650 215 L780 270 L900 228 L1040 268 L1200 236 V380 H0Z" fill="#8ea5d8"/>
+<path d="M0 330 C180 300 300 262 450 282 C600 302 700 246 860 258 C990 268 1080 300 1200 290 V380 H0Z" fill="url(#hnear)"/>
+<path d="M40 372 C200 350 300 318 455 318 C600 318 690 290 830 296 C960 302 1050 318 1180 312" fill="none" stroke="#f6e6c9" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 13"/>
+<g fill="#0e2457">
+<path d="M90 336 l16 -46 l16 46z"/><path d="M112 334 l12 -34 l12 34z"/><path d="M1080 318 l15 -44 l15 44z"/><path d="M1104 318 l11 -32 l11 32z"/><path d="M1130 320 l14 -40 l14 40z"/>
+</g>
+<rect x="1094" y="286" width="3" height="14" fill="#d1253a" transform="rotate(20 1095 293)"/>
+<g transform="translate(600 280)" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<circle cx="8" cy="-46" r="10" fill="#fff" stroke="none"/>
+<path d="M4 -32 L-4 2"/>
+<path d="M2 -26 L-16 -14 L-26 -22"/><path d="M2 -26 L18 -16 L26 -2"/>
+<path d="M-4 2 L-22 14 L-34 6"/><path d="M-4 2 L12 18 L4 36"/>
+<path d="M-2 -30 L-14 -28 L-16 -6 L-4 -4" stroke="#d1253a" stroke-width="6" fill="#d1253a"/>
+</g>
+<g fill="#ffffff" opacity=".9"><circle cx="210" cy="78" r="16"/><circle cx="232" cy="70" r="20"/><circle cx="256" cy="80" r="15"/><rect x="204" y="78" width="60" height="16" rx="8"/></g>
+<g fill="#ffffff" opacity=".75"><circle cx="1040" cy="56" r="12"/><circle cx="1058" cy="50" r="15"/><circle cx="1076" cy="58" r="11"/><rect x="1034" y="56" width="50" height="12" rx="6"/></g>
+</svg>
+    <div class="eyebrow" id="eyebrow"></div>
     <h1 id="h1"></h1>
     <p class="lead" id="lead"></p>
   </header>
 
   <div class="notice" id="notice"></div>
 
+  <section class="finder" aria-labelledby="finderH">
+  <h2 class="finder-h" id="finderH"><span class="ja">大会をさがす</span><span class="en">Find a race</span></h2>
   <div class="cats" role="group" id="cats"></div>
   <p class="catintro" id="catintro"></p>
   <div class="flt" id="flt"></div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
+  </section>
   <div class="soon" id="soon" hidden></div>
   <section class="race" id="race"></section>
 
