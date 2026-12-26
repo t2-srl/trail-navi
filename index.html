@@ -193,7 +193,11 @@ footer{margin-top:32px;font-size:12.5px;color:var(--muted);display:grid;gap:4px}
   <div class="count" id="count" aria-live="polite"></div>
   <ul class="list" id="list"></ul>
 
-  <footer id="footer"></footer>
+  <nav aria-label="大会別のまとめページ" style="margin-top:36px;border-top:1px solid var(--line);padding-top:16px">
+  <b style="font-family:var(--f-display)">大会別のまとめページ</b>
+  <div class="links" style="margin-top:6px"><a href="kgr/">京都グレートラウンド（KGR）の完走記・動画まとめ</a></div>
+</nav>
+<footer id="footer"></footer>
 </div>
 
 <script>
@@ -232,7 +236,7 @@ const RACES = {
     desc:"京都一周トレイルをもとに、東山・北山・西山の稜線をぐるりとつなぐ年末のロングトレイルレース。コースに目印を付けない「ノンマーキング」が基本で、公式GPXと地図アプリを頼りに自分で道を確かめながら進みます。2020年に始まり、2026年で7回目。寒さと夜間行動、道迷い対策がカギになる大会です。",
     specs:[["200K（GT）","約206km・累積約11,000m・制限46時間"],["160K","約160km・累積約8,400m・制限31時間"],["130K","約130km・累積約6,100m・制限31時間（大会の原点となるクラシック種目）"],["80K","約80km・累積約4,100m・制限18時間（なぎさ公園→亀岡）"],["70K","約70km・累積約3,100m・制限18時間（亀岡→なぎさ公園、夜スタート）"],["30K／10K","約30km・制限6時間 ／ 約10km・制限4時間"]],
     callout:"数字は2026年大会（12月28〜30日）の予定です。種目は年ごとに増えていて、昔の記録は130kmの部が中心です。正式名は「グレートラウンド」ですが、体験記では「グレイトラウンド」「KGR」と書かれていることも多いので、検索するときは両方で探してみてください。",
-    links:[["公式サイト","https://go-trail.net/pages/kgrtop"],["130Kの詳細","https://go-trail.net/pages/kgr130k"]]
+    links:[["KGRの体験記まとめページ","https://t2-srl.github.io/trail-navi/kgr/"],["公式サイト","https://go-trail.net/pages/kgrtop"],["130Kの詳細","https://go-trail.net/pages/kgr130k"]]
   },
   ishibutai: { cats:["middle","long"], region:"近畿",
     tab:"石舞台100", tabSub:"奈良・1月",
@@ -553,7 +557,7 @@ ITEMS.push(
 ITEMS.push(
   // 京都グレートラウンド — blogs
   A("kgr","https://note.com/taguzo/n/nc3db5b16a482","京都グレートラウンド2026、試走会を終えて。コースの変更点と、GPXを直前に出したい理由",2026,"",["コース解説"],"note","ja"),
-  A("kgr","https://note.com/walkingmiyabi/n/n065ff59db9c4","KGR 京都グレイトラウンド 2025",2025,"130km",["DNF・リタイア"],"note","ja"),
+  A("kgr","https://note.com/walkingmiyabi/n/n065ff59db9c4","KGR 京都グレイトラウンド 2025",2025,"130km",["完走記・レポート"],"note","ja"),
   A("kgr","https://yamap.com/activities/45209133/article","3年連続出走🏃💦【KYOTO GREAT ROUND 130K•2025】本戦奮闘記",2025,"130km",["完走記・レポート"],"YAMAP","ja"),
   A("kgr","https://yamap.com/activities/45250979","KYOTO GREAT ROUND 2025 (130K)",2025,"130km",["完走記・レポート"],"YAMAP","ja"),
   A("kgr","https://www.yamareco.com/modules/yamareco/detail-9108429.html","KYOTO GREAT ROUND 80K DNF",2025,"80km",["DNF・リタイア"],"ヤマレコ","ja"),
@@ -564,7 +568,7 @@ ITEMS.push(
   A("kgr","https://yamap.com/activities/36843079","京都グレートラウンド130 KGR 色々とグレートだぜ‼️",2024,"130km",["完走記・レポート"],"YAMAP","ja"),
   A("kgr","https://note.com/gachio_running/n/nd5e1b4bb31c0","［レースレポート］真冬のトレイルランニング大会、京都一周130キロを走ります（Kyoto Great Round 2023）",2023,"130km",["完走記・レポート"],"note","ja"),
   A("kgr","https://note.com/gachio_running/n/n3682f8f4a51b","［装備紹介］冬のトレランレースを走る時に身につける、持っていく必携品、寒さ対策で快適にランニング！",2023,"130km",["装備・準備"],"note","ja"),
-  A("kgr","https://note.com/haruka0014_/n/n682d47ff78e4","トレラン歴1年の女子大生が100マイルに挑戦した話",2023,"100mile",["完走記・レポート"],"note","ja"),
+  A("kgr","https://note.com/haruka0014_/n/n682d47ff78e4","トレラン歴1年の女子大生が100マイルに挑戦した話",2023,"100mile",["DNF・リタイア"],"note","ja"),
   A("kgr","https://yamap.com/activities/28993728","KGR130【KYOTO GREAT ROUND•130KM】本戦奮闘記😅これで年越せます🙌",2023,"130km",["完走記・レポート"],"YAMAP","ja"),
   A("kgr","https://note.com/gachio_running/n/ncfa1229ea6ec","［レースレポート］京都をグルリと一周走る冬のトレランレース130キロ（Kyoto Great Round - KGR）",2022,"130km",["完走記・レポート"],"note","ja"),
   A("kgr","https://note.com/gachio_running/n/n3cddc3b183b9","真冬のトレランレースで使った装備とウェアリング！走った後の感想も語ります（Kyoto Great Round - KGR）",2022,"130km",["装備・準備"],"note","ja"),
@@ -812,7 +816,7 @@ const STR = {
     q:"キーワードで絞り込み（例：DNF、装備、2025）", year:"年", dist:"種目", kind:"種類", lang:"言語", tag:"内容", all:"すべて",
     blog:"ブログ", video:"動画", audio:"音声", yearUnknown:"年不明", distUnknown:"種目不明", yr:y=>y+"年", count:n=>n+"件",
     empty:"条件に合う記事がありません。絞り込みを外してみてください。", tip:"",
-    footer:"<div>リンク先の記事・動画・音声の権利は、それぞれの作者にあります。このページは紹介とリンクだけを載せています。</div><details class='about'><summary>このサイトについて</summary><p>日本のトレイルランニング大会の完走記・DNF記・ペーサー記・レース動画・音声を、大会と距離カテゴリーごとに探せるようにしたリンク集です。トレイルランナーのt2.srlが個人で作っています。記事や動画の本文・画像は転載せず、タイトルとリンク先だけを載せています。</p><p>「自分の記事を載せないでほしい」「内容が間違っている」「この体験記も載せてほしい」といったご連絡は、<a href='https://github.com/t2-srl/trail-navi/issues/new' target='_blank' rel='noopener'>こちら（GitHub）</a>からお願いします。掲載停止のご依頼は、確認しだい対応します。</p><p>どのくらい見られているかを知るため、アクセス解析サービス GoatCounter を使っています。Cookie は使わず、個人を特定する情報は集めていません（<a href='https://www.goatcounter.com/help/privacy' target='_blank' rel='noopener'>GoatCounter のプライバシーポリシー・英語</a>）。</p></details><div>作成：t2.srl／ 最終更新 2026-12-25</div>"},
+    footer:"<div>リンク先の記事・動画・音声の権利は、それぞれの作者にあります。このページは紹介とリンクだけを載せています。</div><details class='about'><summary>このサイトについて</summary><p>日本のトレイルランニング大会の完走記・DNF記・ペーサー記・レース動画・音声を、大会と距離カテゴリーごとに探せるようにしたリンク集です。トレイルランナーのt2.srlが個人で作っています。記事や動画の本文・画像は転載せず、タイトルとリンク先だけを載せています。</p><p>「自分の記事を載せないでほしい」「内容が間違っている」「この体験記も載せてほしい」といったご連絡は、<a href='https://github.com/t2-srl/trail-navi/issues/new' target='_blank' rel='noopener'>こちら（GitHub）</a>からお願いします。掲載停止のご依頼は、確認しだい対応します。</p><p>どのくらい見られているかを知るため、アクセス解析サービス GoatCounter を使っています。Cookie は使わず、個人を特定する情報は集めていません（<a href='https://www.goatcounter.com/help/privacy' target='_blank' rel='noopener'>GoatCounter のプライバシーポリシー・英語</a>）。</p></details><div>作成：t2.srl／ 最終更新 2026-12-26</div>"},
   en:{eyebrow:"TRAIL RACE LOGBOOK", h1:'Read the <span class="tape">race stories</span> before you enter',
     lead:"Finish reports, DNF stories, pacer diaries and videos from runners who went before you — collected race by race. Use it when you're deciding whether to enter a Japanese trail race, or want a feel for the course.",
     notice:"Links collected from note, YouTube, blogs, podcasts and stand.fm (as of December 2026). Titles are shown as their authors wrote them, and we haven't reviewed every article, video or episode. Each report is filed under the distance category of its race; reports without a stated distance appear in every category of that race. Multi-part series by the same author are grouped into one entry. Some newly added races are shown in Japanese only. Race figures change year to year — always confirm on the official site.",
@@ -820,7 +824,7 @@ const STR = {
     blog:"Blog", video:"Video", audio:"Audio", yearUnknown:"Year unknown", distUnknown:"Unspecified", yr:y=>String(y), count:n=>n+(n===1?" link":" links"),
     empty:"Nothing matches these filters. Try clearing one.",
     tip:"Most stories are in Japanese. Your browser's translate feature works on most blog posts, and YouTube can auto-translate captions.",
-    footer:"<div>All articles, videos and audio belong to their creators. This page only introduces and links to them.</div><details class='about'><summary>About this site</summary><p>A personal link collection of race reports, DNF stories, pacer notes, videos and audio for Japanese trail races, organized by race and distance category. Made by t2.srl, a trail runner. No text or images are copied — only titles and links.</p><p>To have your work removed, report an error or suggest a report, please <a href='https://github.com/t2-srl/trail-navi/issues/new' target='_blank' rel='noopener'>contact us here (GitHub)</a>. Removal requests are handled promptly.</p><p>We use GoatCounter to count visits. It uses no cookies and does not collect personally identifying information (<a href='https://www.goatcounter.com/help/privacy' target='_blank' rel='noopener'>GoatCounter privacy policy</a>).</p></details><div>Curated by t2.srl · Updated 2026-12-25</div>"}
+    footer:"<div>All articles, videos and audio belong to their creators. This page only introduces and links to them.</div><details class='about'><summary>About this site</summary><p>A personal link collection of race reports, DNF stories, pacer notes, videos and audio for Japanese trail races, organized by race and distance category. Made by t2.srl, a trail runner. No text or images are copied — only titles and links.</p><p>To have your work removed, report an error or suggest a report, please <a href='https://github.com/t2-srl/trail-navi/issues/new' target='_blank' rel='noopener'>contact us here (GitHub)</a>. Removal requests are handled promptly.</p><p>We use GoatCounter to count visits. It uses no cookies and does not collect personally identifying information (<a href='https://www.goatcounter.com/help/privacy' target='_blank' rel='noopener'>GoatCounter privacy policy</a>).</p></details><div>Curated by t2.srl · Updated 2026-12-26</div>"}
 };
 
 let state = {race:"shinetsu", kind:"all", tag:null, year:null, dist:null, lang:null, q:""};
