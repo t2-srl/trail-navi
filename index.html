@@ -812,7 +812,7 @@ const STR = {
     q:"キーワードで絞り込み（例：DNF、装備、2025）", year:"年", dist:"種目", kind:"種類", lang:"言語", tag:"内容", all:"すべて",
     blog:"ブログ", video:"動画", audio:"音声", yearUnknown:"年不明", distUnknown:"種目不明", yr:y=>y+"年", count:n=>n+"件",
     empty:"条件に合う記事がありません。絞り込みを外してみてください。", tip:"",
-    footer:"<div>リンク先の記事・動画・音声の権利は、それぞれの作者にあります。このページは紹介とリンクだけを載せています。</div><details class='about'><summary>このサイトについて</summary><p>日本のトレイルランニング大会の完走記・DNF記・ペーサー記・レース動画・音声を、大会と距離カテゴリーごとに探せるようにしたリンク集です。トレイルランナーのt2.srlが個人で作っています。記事や動画の本文・画像は転載せず、タイトルとリンク先だけを載せています。</p><p>「自分の記事を載せないでほしい」「内容が間違っている」「この体験記も載せてほしい」といったご連絡は、<a href='https://github.com/t2-srl/trail-navi/issues/new' target='_blank' rel='noopener'>こちら（GitHub）</a>からお願いします。掲載停止のご依頼は、確認しだい対応します。</p></details><div>作成：t2.srl／ 最終更新 2026-12-25</div>"},
+    footer:"<div>リンク先の記事・動画・音声の権利は、それぞれの作者にあります。このページは紹介とリンクだけを載せています。</div><details class='about'><summary>このサイトについて</summary><p>日本のトレイルランニング大会の完走記・DNF記・ペーサー記・レース動画・音声を、大会と距離カテゴリーごとに探せるようにしたリンク集です。トレイルランナーのt2.srlが個人で作っています。記事や動画の本文・画像は転載せず、タイトルとリンク先だけを載せています。</p><p>「自分の記事を載せないでほしい」「内容が間違っている」「この体験記も載せてほしい」といったご連絡は、<a href='https://github.com/t2-srl/trail-navi/issues/new' target='_blank' rel='noopener'>こちら（GitHub）</a>からお願いします。掲載停止のご依頼は、確認しだい対応します。</p><p>どのくらい見られているかを知るため、アクセス解析サービス GoatCounter を使っています。Cookie は使わず、個人を特定する情報は集めていません（<a href='https://www.goatcounter.com/help/privacy' target='_blank' rel='noopener'>GoatCounter のプライバシーポリシー・英語</a>）。</p></details><div>作成：t2.srl／ 最終更新 2026-12-25</div>"},
   en:{eyebrow:"TRAIL RACE LOGBOOK", h1:'Read the <span class="tape">race stories</span> before you enter',
     lead:"Finish reports, DNF stories, pacer diaries and videos from runners who went before you — collected race by race. Use it when you're deciding whether to enter a Japanese trail race, or want a feel for the course.",
     notice:"Links collected from note, YouTube, blogs, podcasts and stand.fm (as of December 2026). Titles are shown as their authors wrote them, and we haven't reviewed every article, video or episode. Each report is filed under the distance category of its race; reports without a stated distance appear in every category of that race. Multi-part series by the same author are grouped into one entry. Some newly added races are shown in Japanese only. Race figures change year to year — always confirm on the official site.",
@@ -820,7 +820,7 @@ const STR = {
     blog:"Blog", video:"Video", audio:"Audio", yearUnknown:"Year unknown", distUnknown:"Unspecified", yr:y=>String(y), count:n=>n+(n===1?" link":" links"),
     empty:"Nothing matches these filters. Try clearing one.",
     tip:"Most stories are in Japanese. Your browser's translate feature works on most blog posts, and YouTube can auto-translate captions.",
-    footer:"<div>All articles, videos and audio belong to their creators. This page only introduces and links to them.</div><details class='about'><summary>About this site</summary><p>A personal link collection of race reports, DNF stories, pacer notes, videos and audio for Japanese trail races, organized by race and distance category. Made by t2.srl, a trail runner. No text or images are copied — only titles and links.</p><p>To have your work removed, report an error or suggest a report, please <a href='https://github.com/t2-srl/trail-navi/issues/new' target='_blank' rel='noopener'>contact us here (GitHub)</a>. Removal requests are handled promptly.</p></details><div>Curated by t2.srl · Updated 2026-12-25</div>"}
+    footer:"<div>All articles, videos and audio belong to their creators. This page only introduces and links to them.</div><details class='about'><summary>About this site</summary><p>A personal link collection of race reports, DNF stories, pacer notes, videos and audio for Japanese trail races, organized by race and distance category. Made by t2.srl, a trail runner. No text or images are copied — only titles and links.</p><p>To have your work removed, report an error or suggest a report, please <a href='https://github.com/t2-srl/trail-navi/issues/new' target='_blank' rel='noopener'>contact us here (GitHub)</a>. Removal requests are handled promptly.</p><p>We use GoatCounter to count visits. It uses no cookies and does not collect personally identifying information (<a href='https://www.goatcounter.com/help/privacy' target='_blank' rel='noopener'>GoatCounter privacy policy</a>).</p></details><div>Curated by t2.srl · Updated 2026-12-25</div>"}
 };
 
 let state = {race:"shinetsu", kind:"all", tag:null, year:null, dist:null, lang:null, q:""};
@@ -1208,5 +1208,6 @@ fixRace(); presetDist();
 renderAll();
 </script>
 
+<script data-goatcounter="https://trailnavi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
